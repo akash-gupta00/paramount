@@ -621,14 +621,33 @@ export default function App() {
           </div>
 
           <div className="glass-box">
-            <h2 style={{ fontSize: '2rem', marginBottom: '18px' }}>Student Success Stories</h2>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
+              <h2 style={{ fontSize: '2rem' }}>Students Speak For Us</h2>
+              <a
+                className="btn btn-glass"
+                style={{ padding: '8px 16px', fontSize: '0.82rem', color: 'var(--gold)' }}
+                href="https://www.google.com/maps/search/?api=1&query=Paramount+Institute+Narula+Complex+Zone+II+MP+Nagar+Bhopal"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ★ 4.9 Google Reviews ↗
+              </a>
+            </div>
             <blockquote>
-              "My communication skills improved dramatically, which helped me secure a placement at Cognizant."
-              <span>— Ajay Singh Sisodiya</span>
+              "I am immensely happy today because I have achieved what I desired. Thank you for inspiring me to be excellent in everything I do."
+              <span>— Rashmi, Apex Bank (Clerk)</span>
             </blockquote>
             <blockquote>
-              "My fear of the English section vanished completely. Today, I am working as a clerk at Apex Bank."
-              <span>— Rashmi</span>
+              "They made me so strong in English section in which I had fear earlier. So it is said right that 'Dar ke age jeet hai'."
+              <span>— Sourabh Tripathi, Platoon Commander</span>
+            </blockquote>
+            <blockquote>
+              "Students are taught in a very unique and innovative manner. Every class was not less than a PD class for me."
+              <span>— Vikas Khushwaha</span>
+            </blockquote>
+            <blockquote>
+              "My communication skills improved dramatically, which helped me secure a placement at Cognizant."
+              <span>— Ajay Singh Sisodiya, Cognizant</span>
             </blockquote>
           </div>
         </div>
