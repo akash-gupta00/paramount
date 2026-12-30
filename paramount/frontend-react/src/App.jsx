@@ -3,7 +3,7 @@ import * as THREE from 'three';
 
 const IG_REEL = 'https://www.instagram.com/reel/DbWEtGMCrE5/';
 const YT_CHANNEL = 'https://www.youtube.com/@Dr.SandeepDubey';
-const WA_CHANNEL = 'https://whatsapp.com/channel/0029VajjcrA1NCrYORdbiv3y';
+const WA_CHANNEL = 'https://www.whatsapp.com/channel/0029VajjcrA1NCrYORdbiv3y';
 const SIR_PHOTO_FALLBACK = 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80';
 
 const FALLBACK_PHOTOS = [
