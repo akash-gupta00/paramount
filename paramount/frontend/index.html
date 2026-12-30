@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Paramount Institute Bhopal | Spoken English & Personality Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050611;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #ffb000;
+      --violet: #7c3aed;
+      --cyan: #06b6d4;
+      --pink: #ec4899;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', sans-serif; line-height: 1.1; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Glassmorphic Floating Navbar */
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1140px, calc(100% - 24px));
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(10, 12, 28, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      box-shadow: 0 0 14px var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #ff7b00);
+      color: #050611;
+      box-shadow: 0 8px 28px rgba(255, 176, 0, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(255, 176, 0, 0.55);
+    }
+    .btn-glass {
+      background: var(--surface);
+      color: #fff;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover {
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    /* 3D Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+      overflow: hidden;
+    }
+    #bg-3d {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 60vmax;
+      height: 60vmax;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.22), transparent 65%);
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 8.2vw, 6.2rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero h1 .accent {
+      background: linear-gradient(135deg, var(--gold), var(--pink), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Stats Strip */
+    .stats-bar {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 1000px;
+      margin: 60px auto 0;
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .stat h3 { font-size: 1.8rem; color: var(--gold); }
+    .stat p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+
+    /* Marquee */
+    .marq {
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 22px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.4rem, 3vw, 2.4rem);
+      color: rgba(255, 255, 255, 0.18);
+    }
+    .marq-track { display: inline-block; animation: slide 22s linear infinite; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* Sections */
+    section {
+      padding: 96px max(20px, calc((100% - 1140px) / 2));
+      position: relative;
+    }
+    .sec-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+    .sec-head h2 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+    .sec-head p { color: var(--muted); font-size: 1.05rem; }
+
+    /* 3D Tilt Course Cards */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      perspective: 1200px;
+    }
+    .tilt-card {
+      position: relative;
+      padding: 32px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 320px;
+      overflow: hidden;
+    }
+    .tilt-card:hover { border-color: rgba(255, 176, 0, 0.45); }
+    .card-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .tilt-card h3 { font-size: 1.6rem; margin-bottom: 12px; transform: translateZ(20px); }
+    .tilt-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; transform: translateZ(15px); }
+    .course-list {
+      list-style: none;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+    .course-list li { margin-bottom: 6px; }
+    .card-link {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Why Paramount Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .pillar {
+      padding: 26px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .pillar h4 { font-size: 1.2rem; margin-bottom: 8px; color: var(--gold); }
+    .pillar p { font-size: 0.92rem; color: var(--muted); }
+
+    /* 3D Scroll Book */
+    .scene { height: 240vh; padding: 0; }
+    .pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      overflow: hidden;
+    }
+    .stage { perspective: 1600px; height: 380px; display: flex; justify-content: center; align-items: center; }
+    .book {
+      position: relative;
+      width: min(260px, 46vw);
+      height: 350px;
+      transform-style: preserve-3d;
+      transform: translateX(calc(var(--p, 0) * 48%)) rotateX(calc((1 - var(--p, 0)) * 18deg));
+    }
+    .base, .leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: 6px 16px 16px 6px;
+    }
+    .base {
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 24px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
+    .leaf { transform-origin: left; transform-style: preserve-3d; }
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: inherit;
+      padding: 24px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .cover {
+      background: linear-gradient(135deg, #d7263d, #7c3aed);
+      color: #fff;
+      border-left: 12px solid #4c1d95;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+    }
+    .back { transform: rotateY(180deg); }
+    .l1 { transform: rotateY(calc(clamp(0, var(--p, 0) * 1.6, 1) * -178deg)); }
+    .l2 { transform: rotateY(calc(clamp(0, var(--p, 0) * 1.6 - 0.4, 1) * -168deg)); }
+
+    /* Two-column Founder & Testimonials */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+    .glass-box {
+      padding: 36px;
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    blockquote {
+      border-left: 3px solid var(--gold);
+      padding-left: 16px;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+    blockquote span { display: block; font-size: 0.82rem; color: var(--gold); margin-top: 6px; font-weight: 600; }
+
+    /* Media & Social Banners */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .social-banner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 28px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+    }
+    .ig-banner {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(124, 58, 237, 0.16));
+      border-color: rgba(236, 72, 153, 0.35);
+    }
+    .yt-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(245, 158, 11, 0.14));
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .strip { overflow: hidden; border-radius: 20px; }
+    .strip-track { display: flex; gap: 16px; width: max-content; animation: slide 32s linear infinite; }
+    .strip-track img {
+      height: 260px;
+      width: 340px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    /* Form & Contact */
+    input, select {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font: inherit;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--gold); }
+    select option { background: #0f172a; color: #fff; }
+
+    /* Chatbot */
+    .fab { position: fixed; right: 20px; bottom: 20px; z-index: 60; }
+    .chat {
+      position: fixed;
+      right: 20px;
+      bottom: 84px;
+      width: min(350px, calc(100vw - 32px));
+      background: #0f1225;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      z-index: 60;
+      padding: 16px;
+    }
+    .msgs { height: 260px; overflow-y: auto; margin-bottom: 10px; }
+    .msgs p {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    .msgs p.me { background: var(--gold); color: #050611; margin-left: 36px; font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+      .two, .media-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stats-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+
+  <script>
+    const h = htm.bind(React.createElement);
+    const { useState, useEffect, useRef } = React;
+    const IG_REEL = 'https://www.instagram.com/reel/DbWEtGMCrE5/';
+    const YT_CHANNEL = 'https://www.youtube.com/@Dr.SandeepDubey';
+
+    const FALLBACK_PHOTOS = [
+      'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80'
+    ];
+
+    const COURSES = [
+      {
+        tag: 'Most Popular',
+        color: '#ffb000',
+        title: 'SET: Spoken English Training',
+        desc: 'Structured 3-tier program (Seed, Sapling, Plant) taking you from foundational grammar to natural, fluent English.',
+        points: ['• Daily interactive speaking & roleplay', '• Functional grammar & pronunciation', '• Accent neutralization & fluency drills']
+      },
+      {
+        tag: 'Govt & Entrance',
+        color: '#06b6d4',
+        title: 'CET: Competitive English',
+        desc: 'Intensive preparation for SSC, IBPS, SBI, CLAT, CAT, and State SI examinations.',
+        points: ['• Advanced grammar & error spotting', '• Reading comprehension & para-jumbles', '• Weekly timed mock tests & analysis']
+      },
+      {
+        tag: 'Confidence',
+        color: '#ec4899',
+        title: 'PD: Personality Development',
+        desc: 'Transform your presence with public speaking, stage confidence, and executive body language.',
+        points: ['• Stage & microphone confidence', '• Stress management & positive mindset', '• Corporate etiquette & communication']
+      },
+      {
+        tag: 'Placements',
+        color: '#a855f7',
+        title: 'CRT: Campus Recruitment',
+        desc: 'Specialized training for college students and job seekers targeting top MNC placements.',
+        points: ['• Group Discussion (GD) mastery', '• Personal Interview (PI) mock rounds', '• Resume building & professional pitch']
+      },
+      {
+        tag: 'Guidance',
+        color: '#10b981',
+        title: 'Career Counselling',
+        desc: 'One-on-one mentorship to help you choose the right career path and academic milestones.',
+        points: ['• Personalized strength assessment', '• Goal setting & roadmap planning', '• Industry & exam guidance']
+      }
+    ];
+
+    const PILLARS = [
+      { title: '18+ Years Legacy', desc: 'Trusted by students and professionals in Bhopal since 2006.' },
+      { title: 'Daily Stage Practice', desc: 'Real-world speaking sessions every day to eliminate stage fear.' },
+      { title: 'Expert Mentorship', desc: 'Learn directly under the guidance of Dr. Sandeep Dubey.' },
+      { title: 'Flexible Timings', desc: 'Morning to evening batches available from 8:00 AM to 8:00 PM.' }
+    ];
+
+    const localReply = q => {
+      q = q.toLowerCase();
+      if (/fee|price|cost|charge/.test(q)) return 'For fee structure and upcoming batch dates, please call +91 98267 81481 or +91 62696 00185.';
+      if (/time|timing|when|batch|hour/.test(q)) return 'Paramount Institute is open daily from 8:00 AM to 8:00 PM with flexible batch timings.';
+      if (/address|where|location|map/.test(q)) return 'Plot No. 131, Narula Complex (Opposite FCI Office), Zone-II, M.P. Nagar, Bhopal – 462011.';
+      if (/course|english|set|cet|pd|crt/.test(q)) return COURSES.map(c => '• ' + c.title).join('\n');
+      return 'Ask me about courses, timings, fees, or our Bhopal campus address. Call: +91 98267 81481';
+    };
+
+    const post = (u, b) => fetch(u, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(b)
+    }).then(r => { if (!r.ok) throw 0; return r.json(); });
+
+    /* 3D WebGL Hero Background */
+    function Hero3DCanvas() {
+      const mountRef = useRef();
+      useEffect(() => {
+        if (!window.THREE || !mountRef.current) return;
+        const container = mountRef.current;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+        camera.position.z = 16;
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        const knotGeo = new THREE.TorusKnotGeometry(3.2, 0.9, 120, 18);
+        const knotMat = new THREE.MeshStandardMaterial({
+          color: 0x7c3aed,
+          emissive: 0x2e1065,
+          roughness: 0.25,
+          metalness: 0.8,
+          wireframe: true
+        });
+        const knot = new THREE.Mesh(knotGeo, knotMat);
+        knot.position.set(5, 0.5, -2);
+        group.add(knot);
+
+        const icoGeo = new THREE.IcosahedronGeometry(2.1, 0);
+        const icoMat = new THREE.MeshStandardMaterial({
+          color: 0xffb000,
+          emissive: 0x451a03,
+          roughness: 0.2,
+          metalness: 0.9,
+          wireframe: true
+        });
+        const ico = new THREE.Mesh(icoGeo, icoMat);
+        ico.position.set(-5.5, -1.2, -1);
+        group.add(ico);
+
+        const pCount = 260;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount * 3; i++) pPos[i] = (Math.random() - 0.5) * 38;
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const pMat = new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.09, transparent: true, opacity: 0.75 });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        const light1 = new THREE.PointLight(0xffb000, 2.5, 40);
+        light1.position.set(8, 8, 10);
+        scene.add(light1);
+        const light2 = new THREE.PointLight(0x06b6d4, 2.5, 40);
+        light2.position.set(-8, -6, 8);
+        scene.add(light2);
+
+        let mx = 0, my = 0;
+        const onMove = e => {
+          mx = (e.clientX / window.innerWidth - 0.5) * 2;
+          my = (e.clientY / window.innerHeight - 0.5) * 2;
+        };
+        window.addEventListener('mousemove', onMove);
+
+        const onResize = () => {
+          if (!container) return;
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        };
+        window.addEventListener('resize', onResize);
+
+        let animId;
+        const animate = () => {
+          animId = requestAnimationFrame(animate);
+          knot.rotation.x += 0.004;
+          knot.rotation.y += 0.006;
+          ico.rotation.x -= 0.005;
+          ico.rotation.y += 0.004;
+          particles.rotation.y += 0.0008;
+          group.rotation.y += (mx * 0.25 - group.rotation.y) * 0.05;
+          group.rotation.x += (-my * 0.2 - group.rotation.x) * 0.05;
+          renderer.render(scene, camera);
+        };
+        animate();
+
+        return () => {
+          cancelAnimationFrame(animId);
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('resize', onResize);
+          if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
+        };
+      }, []);
+      return h`<div id="bg-3d" ref=${mountRef}></div>`;
+    }
+
+    function TiltCard({ c }) {
+      const ref = useRef();
+      const onMove = e => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateZ(8px)`;
+      };
+      const onLeave = () => {
+        if (ref.current) ref.current.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
+      };
+      return h`
+        <article class="tilt-card" ref=${ref} onMouseMove=${onMove} onMouseLeave=${onLeave}>
+          <div>
+            <span class="card-badge" style=${{ background: c.color + '22', color: c.color }}>${c.tag}</span>
+            <h3>${c.title}</h3>
+            <p>${c.desc}</p>
+            <ul class="course-list">
+              ${c.points.map((pt, idx) => h`<li key=${idx}>${pt}</li>`)}
+            </ul>
+          </div>
+          <a class="card-link" href="#admission">Request Batch Details →</a>
+        </article>
+      `;
+    }
+
+    function Book3D() {
+      const ref = useRef();
+      useEffect(() => {
+        let id, cur = 0;
+        const tick = () => {
+          const e = ref.current;
+          if (e) {
+            const b = e.getBoundingClientRect();
+            const t = Math.min(1, Math.max(0, -b.top / (b.height - window.innerHeight)));
+            cur += (t - cur) * 0.1;
+            e.style.setProperty('--p', cur.toFixed(4));
+          }
+          id = requestAnimationFrame(tick);
+        };
+        tick();
+        return () => cancelAnimationFrame(id);
+      }, []);
+
+      return h`
+        <section class="scene" ref=${ref}>
+          <div class="pin">
+            <div class="sec-head" style=${{ marginBottom: '12px' }}>
+              <h2>Scroll to Open the 3D Curriculum</h2>
+              <p>Structured daily practice, stage confidence, and real-world fluency</p>
+            </div>
+            <div class="stage">
+              <div class="book">
+                <div class="base">
+                  <h3 style=${{ marginBottom: '10px' }}>What You Will Master</h3>
+                  • Daily Spoken Practice<br/>
+                  • Grammar & Vocabulary<br/>
+                  • Stage & Mic Confidence<br/>
+                  • GD & Interview Prep
+                </div>
+                <div class="leaf l2"><div class="face"></div><div class="face back"></div></div>
+                <div class="leaf l1">
+                  <div class="face cover">
+                    <span>Speak English Without Fear</span>
+                    <small style=${{ font: '600 0.95rem Plus Jakarta Sans' }}>Paramount Institute • Est. 2006</small>
+                  </div>
+                  <div class="face back">
+                    <h3 style=${{ marginBottom: '10px' }}>Dr. Sandeep Dubey</h3>
+                    <p style=${{ fontSize: '0.9rem' }}>Founder & Chief Trainer with 18+ years of experience in Spoken English, Public Speaking, and Personality Development.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function EnquiryForm() {
+      const [f, setF] = useState({ name: '', phone: '', course: COURSES[0].title });
+      const [status, setStatus] = useState('');
+      const up = k => e => setF({ ...f, [k]: e.target.value });
+      const submit = async () => {
+        if (!f.name.trim() || !/^\d{10}$/.test(f.phone)) {
+          return setStatus('Please enter your full name and a valid 10-digit mobile number.');
+        }
+        try {
+          await post('/api/enquiry', f);
+          setStatus('Thank you! Your enquiry has been received. Our team will call you shortly.');
+          setF({ name: '', phone: '', course: COURSES[0].title });
+        } catch (e) {
+          setStatus('Unable to submit online. Please call +91 98267 81481.');
+        }
+      };
+      return h`
+        <div class="glass-box">
+          <h3 style=${{ fontSize: '1.6rem', marginBottom: '18px' }}>Book a Free Demo Class</h3>
+          <input placeholder="Your Full Name" value=${f.name} onChange=${up('name')} />
+          <input placeholder="10-Digit Mobile Number" inputMode="numeric" value=${f.phone} onChange=${up('phone')} />
+          <select value=${f.course} onChange=${up('course')}>
+            ${COURSES.map(c => h`<option key=${c.title}>${c.title}</option>`)}
+          </select>
+          <button class="btn btn-primary" style=${{ width: '100%' }} onClick=${submit}>Submit Enquiry</button>
+          <p role="status" style=${{ marginTop: '12px', color: 'var(--gold)', fontSize: '0.9rem' }}>${status}</p>
+        </div>
+      `;
+    }
+
+    function ChatBot() {
+      const [open, setOpen] = useState(false);
+      const [msgs, setMsgs] = useState([{ role: 'assistant', content: 'Hello! Ask me anything about Paramount Institute courses, timings, or admissions.' }]);
+      const [txt, setTxt] = useState('');
+      const [busy, setBusy] = useState(false);
+      const endRef = useRef();
+      useEffect(() => { endRef.current && endRef.current.scrollIntoView({ block: 'nearest' }); }, [msgs, open]);
+
+      const send = async () => {
+        if (!txt.trim() || busy) return;
+        const next = [...msgs, { role: 'user', content: txt.trim() }];
+        setMsgs(next);
+        setTxt('');
+        setBusy(true);
+        let reply;
+        try { reply = (await post('/api/chat', { messages: next.slice(-8) })).reply; }
+        catch (e) { reply = localReply(txt); }
+        setMsgs([...next, { role: 'assistant', content: reply }]);
+        setBusy(false);
+      };
+
+      return h`
+        <div>
+          ${open && h`
+            <div class="chat">
+              <div class="msgs">
+                ${msgs.map((m, i) => h`<p key=${i} class=${m.role === 'user' ? 'me' : ''}>${m.content}</p>`)}
+                <div ref=${endRef}></div>
+              </div>
+              <input value=${txt} maxLength="500" placeholder=${busy ? 'Thinking...' : 'Type your question...'} onChange=${e => setTxt(e.target.value)} onKeyDown=${e => e.key === 'Enter' && send()} />
+              <button class="btn btn-primary" style=${{ width: '100%' }} onClick=${send}>Send</button>
+            </div>
+          `}
+          <button class="btn btn-primary fab" onClick=${() => setOpen(!open)}>${open ? 'Close ✕' : 'AI Assistant 💬'}</button>
+        </div>
+      `;
+    }
+
+    function App() {
+      const [photos, setPhotos] = useState(FALLBACK_PHOTOS);
+      useEffect(() => {
+        fetch('/api/photos').then(r => r.json()).then(x => x.length && setPhotos(x)).catch(() => {});
+      }, []);
+
+      return h`
+        <div>
+          <nav>
+            <a class="brand" href="#"><span class="brand-dot"></span> Paramount Institute</a>
+            <div class="nav-links">
+              <a href="#courses">Courses</a>
+              <a href="#why-us">Why Us</a>
+              <a href="#gallery">Videos & Gallery</a>
+              <a href="#admission">Admission</a>
+            </div>
+            <a class="btn btn-primary" style=${{ padding: '9px 18px', fontSize: '0.85rem' }} href="#admission">Join Now</a>
+          </nav>
+
+          <header class="hero">
+            <${Hero3DCanvas} />
+            <div class="hero-glow"></div>
+            <div class="hero-content">
+              <div class="pill">✦ Bhopal's Premier Spoken English & PD Institute Since 2006</div>
+              <h1>Speak English <span class="accent">Without Fear.</span></h1>
+              <p>Master fluent English, public speaking, and interview confidence. Over 8,000 students have transformed their careers at Paramount Institute.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#admission">Book Free Demo Class</a>
+                <a class="btn btn-glass" href=${YT_CHANNEL} target="_blank" rel="noopener">Watch on YouTube ▶</a>
+              </div>
+              <div class="stats-bar">
+                <div class="stat"><h3>2006</h3><p>Established in Bhopal</p></div>
+                <div class="stat"><h3>8,000+</h3><p>Students Trained</p></div>
+                <div class="stat"><h3>5</h3><p>Specialized Programs</p></div>
+                <div class="stat"><h3>8AM–8PM</h3><p>Flexible Batches</p></div>
+              </div>
+            </div>
+          </header>
+
+          <div class="marq" aria-hidden="true">
+            <div class="marq-track">${'SPEAK • GROW • SHINE • CONFIDENCE • FLUENCY • '.repeat(4)}</div>
+          </div>
+
+          <section id="courses">
+            <div class="sec-head">
+              <h2>Specialized Training Programs</h2>
+              <p>Structured, practical, and result-oriented courses tailored for students, job seekers, and working professionals.</p>
+            </div>
+            <div class="courses-grid">
+              ${COURSES.map((c, i) => h`<${TiltCard} key=${i} c=${c} />`)}
+            </div>
+          </section>
+
+          <section id="why-us" style=${{ paddingTop: '20px' }}>
+            <div class="sec-head">
+              <h2>Why Choose Paramount Institute?</h2>
+              <p>A supportive, practice-first environment designed to build lasting communication skills.</p>
+            </div>
+            <div class="pillars-grid">
+              ${PILLARS.map((p, i) => h`
+                <div class="pillar" key=${i}>
+                  <h4>${p.title}</h4>
+                  <p>${p.desc}</p>
+                </div>
+              `)}
+            </div>
+          </section>
+
+          <${Book3D} />
+
+          <section>
+            <div class="two">
+              <div class="glass-box">
+                <h2 style=${{ fontSize: '2rem', marginBottom: '14px' }}>Learn From the Founder</h2>
+                <p style=${{ color: 'var(--muted)' }}>
+                  <strong>Dr. Sandeep Dubey</strong> is the Founder and Chief Trainer of Paramount Institute, Bhopal. With over 18 years of teaching excellence, his contemporary techniques, daily speaking drills, and encouraging mentorship help students overcome hesitation and speak with authority.
+                </p>
+              </div>
+              <div class="glass-box">
+                <h2 style=${{ fontSize: '2rem', marginBottom: '18px' }}>Student Success Stories</h2>
+                <blockquote>"My communication skills improved dramatically, which helped me secure a placement at Cognizant."<span>— Ajay Singh Sisodiya</span></blockquote>
+                <blockquote>"My fear of the English section vanished completely. Today, I am working as a clerk at Apex Bank."<span>— Rashmi</span></blockquote>
+              </div>
+            </div>
+          </section>
+
+          <section id="gallery">
+            <div class="sec-head">
+              <h2>YouTube, Instagram & Campus Gallery</h2>
+              <p>Watch our latest lessons, classroom activities, and student stage performances.</p>
+            </div>
+
+            <div class="media-grid">
+              <div class="social-banner yt-banner">
+                <div>
+                  <h3 style=${{ fontSize: '1.45rem', marginBottom: '8px' }}>Dr. English by Dr. Sandeep Dubey</h3>
+                  <p style=${{ color: 'var(--muted)', fontSize: '0.94rem' }}>Subscribe to our official YouTube channel for daily English speaking tips, grammar lessons, and motivational talks.</p>
+                </div>
+                <a class="btn btn-primary" href=${YT_CHANNEL} target="_blank" rel="noopener">Visit YouTube Channel ↗</a>
+              </div>
+
+              <div class="social-banner ig-banner">
+                <div>
+                  <h3 style=${{ fontSize: '1.45rem', marginBottom: '8px' }}>Latest Instagram Reel</h3>
+                  <p style=${{ color: 'var(--muted)', fontSize: '0.94rem' }}>Catch our latest classroom reels, stage confidence sessions, and student highlights on Instagram.</p>
+                </div>
+                <a class="btn btn-glass" href=${IG_REEL} target="_blank" rel="noopener">Watch Instagram Reel ▶</a>
+              </div>
+            </div>
+
+            <div class="strip">
+              <div class="strip-track">
+                ${[...photos, ...photos].map((src, i) => h`<img key=${i} src=${src} alt="Paramount Institute Bhopal" loading="lazy" />`)}
+              </div>
+            </div>
+          </section>
+
+          <section id="admission">
+            <div class="two">
+              <div class="glass-box">
+                <h2 style=${{ fontSize: '2.2rem', marginBottom: '16px' }}>Visit & Admissions</h2>
+                <p style=${{ color: 'var(--muted)', marginBottom: '18px' }}>
+                  <strong>Address:</strong> Plot No. 131, Narula Complex (Above Mahendra / Opposite FCI Office), Zone-II, M.P. Nagar, Bhopal, MP – 462011<br/><br/>
+                  <strong>Timings:</strong> Daily, 8:00 AM to 8:00 PM<br/>
+                  <strong>Mobile:</strong> <a href="tel:9826781481" style=${{ color: 'var(--gold)' }}>+91 98267 81481</a>, <a href="tel:6269600185" style=${{ color: 'var(--gold)' }}>+91 62696 00185</a><br/>
+                  <strong>Landline:</strong> 0755-4226161<br/>
+                  <strong>Email:</strong> contact@paramountinstitute.in
+                </p>
+                <a class="btn btn-glass" href="https://wa.me/919826781481" target="_blank" rel="noopener">Chat on WhatsApp 💬</a>
+              </div>
+              <${EnquiryForm} />
+            </div>
+          </section>
+
+          <footer>
+            © 2026 Paramount Institute, M.P. Nagar, Bhopal • Spoken English & Personality Development Since 2006
+          </footer>
+          <${ChatBot} />
+        </div>
+      `;
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(h`<${App} />`);
+  </script>
+</body>
+</html>
