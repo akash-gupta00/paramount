@@ -41,6 +41,15 @@ const VIDEO_CAPTIONS = [
   }
 ];
 
+const REVIEWS = [
+  { text: '"I am immensely happy today because I have achieved what I desired. Thank you for inspiring me to be excellent in everything I do."', author: 'Rashmi, Apex Bank (Clerk)' },
+  { text: '"They made me so strong in English section in which I had fear earlier. So it is said right that \'Dar ke age jeet hai\'."', author: 'Sourabh Tripathi, Platoon Commander' },
+  { text: '"Students are taught in a very unique and innovative manner. Every class was not less than a PD class for me."', author: 'Vikas Khushwaha' },
+  { text: '"My communication skills improved dramatically, which helped me secure a placement at Cognizant. Sandeep sir, Simmi mam & Simran mam supported a lot."', author: 'Ajay Singh Sisodiya, Placed in Cognizant' },
+  { text: '"It is just what I wanted and needed to learn more English, and help me to reach my future work and personal goals."', author: 'Ayush Sharma' },
+  { text: '"Teachers at Paramount are always available to help you and with their suggestions I improved. They gave me the best skills to improve my English."', author: 'Sunidhi Yaduwanshi' }
+];
+
 const COURSES = [
   {
     tag: 'Most Popular',
@@ -603,60 +612,44 @@ export default function App() {
       </section>
 
       <section id="founder">
-        <div className="two">
-          <div className="founder-card">
-            <img
-              className="founder-photo"
-              src={sirPhoto}
-              alt="Dr. Sandeep Dubey - Founder of Paramount Institute"
-              onError={() => setSirPhoto(SIR_PHOTO_FALLBACK)}
-            />
-            <div>
-              <span className="card-badge" style={{ background: 'rgba(255,176,0,0.16)', color: 'var(--gold)' }}>Founder & Chief Trainer</span>
-              <h2 style={{ fontSize: '2rem', marginBottom: '12px' }}>Dr. Sandeep Dubey</h2>
-              <p style={{ color: 'var(--muted)', fontSize: '0.95rem' }}>
-                With over 18 years of teaching excellence, Dr. Sandeep Dubey's contemporary techniques, daily speaking drills, and encouraging mentorship help students overcome hesitation and speak with authority.
-              </p>
-            </div>
+        <div className="founder-card" style={{ maxWidth: '880px', margin: '0 auto 64px' }}>
+          <img
+            className="founder-photo"
+            src={sirPhoto}
+            alt="Dr. Sandeep Dubey - Founder of Paramount Institute"
+            onError={() => setSirPhoto(SIR_PHOTO_FALLBACK)}
+          />
+          <div>
+            <span className="card-badge" style={{ background: 'rgba(255,176,0,0.16)', color: 'var(--gold)' }}>Founder & Chief Trainer</span>
+            <h2 style={{ fontSize: '2.2rem', marginBottom: '12px' }}>Dr. Sandeep Dubey</h2>
+            <p style={{ color: 'var(--muted)', fontSize: '1rem' }}>
+              With over 18 years of teaching excellence, Dr. Sandeep Dubey's contemporary techniques, daily speaking drills, and encouraging mentorship help students overcome hesitation and speak with authority.
+            </p>
           </div>
+        </div>
 
-          <div className="glass-box">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '10px' }}>
-              <h2 style={{ fontSize: '2rem' }}>Students Speak For Us</h2>
-              <a
-                className="btn btn-glass"
-                style={{ padding: '8px 16px', fontSize: '0.82rem', color: 'var(--gold)' }}
-                href="https://www.google.com/maps/search/?api=1&query=Paramount+Institute+Narula+Complex+Zone+II+MP+Nagar+Bhopal"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ★ 4.9 Google Reviews ↗
-              </a>
-            </div>
-            <blockquote>
-              "I am immensely happy today because I have achieved what I desired. Thank you for inspiring me to be excellent in everything I do."
-              <span>— Rashmi, Apex Bank (Clerk)</span>
-            </blockquote>
-            <blockquote>
-              "They made me so strong in English section in which I had fear earlier. So it is said right that 'Dar ke age jeet hai'."
-              <span>— Sourabh Tripathi, Platoon Commander</span>
-            </blockquote>
-            <blockquote>
-              "Students are taught in a very unique and innovative manner. Every class was not less than a PD class for me."
-              <span>— Vikas Khushwaha</span>
-            </blockquote>
-            <blockquote>
-              "My communication skills improved dramatically, which helped me secure a placement at Cognizant. Sandeep sir, Simmi mam & Simran mam supported a lot."
-              <span>— Ajay Singh Sisodiya, Placed in Cognizant</span>
-            </blockquote>
-            <blockquote>
-              "It is just what I wanted and needed to learn more English, and help me to reach my future work and personal goals."
-              <span>— Ayush Sharma</span>
-            </blockquote>
-            <blockquote>
-              "Teachers at Paramount are always available to help you and with their suggestions I improved. They gave me the best skills to improve my English."
-              <span>— Sunidhi Yaduwanshi</span>
-            </blockquote>
+        <div className="sec-head" style={{ marginBottom: '32px' }}>
+          <h2>Students Speak For Us</h2>
+          <p style={{ marginBottom: '14px' }}>Real stories from students who transformed their confidence and careers</p>
+          <a
+            className="btn btn-glass"
+            style={{ padding: '8px 18px', fontSize: '0.85rem', color: 'var(--gold)' }}
+            href="https://www.google.com/maps/search/?api=1&query=Paramount+Institute+Narula+Complex+Zone+II+MP+Nagar+Bhopal"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ★ 4.9 Google Reviews ↗
+          </a>
+        </div>
+
+        <div className="strip">
+          <div className="strip-track">
+            {[...REVIEWS, ...REVIEWS].map((rev, i) => (
+              <div className="review-card" key={i}>
+                <p style={{ color: '#e2e8f0', fontSize: '0.94rem' }}>{rev.text}</p>
+                <span style={{ color: 'var(--gold)', fontSize: '0.84rem', fontWeight: 700 }}>— {rev.author}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

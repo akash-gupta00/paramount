@@ -295,6 +295,20 @@ blockquote span { display: block; font-size: 0.82rem; color: var(--gold); margin
 .yt-banner { background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(245, 158, 11, 0.14)); border-color: rgba(239, 68, 68, 0.35); }
 .strip { overflow: hidden; border-radius: 20px; }
 .strip-track { display: flex; gap: 16px; width: max-content; animation: slide 32s linear infinite; }
+.strip-track:hover { animation-play-state: paused; }
+.review-card {
+  width: 340px;
+  flex-shrink: 0;
+  padding: 26px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  white-space: normal;
+}
 .strip-track img { height: 300px; width: auto; max-width: 90vw; object-fit: contain; background: rgba(255, 255, 255, 0.03); border-radius: 16px; border: 1px solid var(--border); }
 
 input, select {
