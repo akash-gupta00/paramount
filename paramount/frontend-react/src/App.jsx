@@ -646,8 +646,16 @@ export default function App() {
               <span>— Vikas Khushwaha</span>
             </blockquote>
             <blockquote>
-              "My communication skills improved dramatically, which helped me secure a placement at Cognizant."
-              <span>— Ajay Singh Sisodiya, Cognizant</span>
+              "My communication skills improved dramatically, which helped me secure a placement at Cognizant. Sandeep sir, Simmi mam & Simran mam supported a lot."
+              <span>— Ajay Singh Sisodiya, Placed in Cognizant</span>
+            </blockquote>
+            <blockquote>
+              "It is just what I wanted and needed to learn more English, and help me to reach my future work and personal goals."
+              <span>— Ayush Sharma</span>
+            </blockquote>
+            <blockquote>
+              "Teachers at Paramount are always available to help you and with their suggestions I improved. They gave me the best skills to improve my English."
+              <span>— Sunidhi Yaduwanshi</span>
             </blockquote>
           </div>
         </div>
