@@ -1,10 +1,10 @@
 :root {
-  --bg: #050611;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-hover: rgba(255, 255, 255, 0.08);
-  --border: rgba(255, 255, 255, 0.1);
+  --bg: #0f172a;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.11);
+  --border: rgba(255, 255, 255, 0.14);
   --text: #f8fafc;
-  --muted: #94a3b8;
+  --muted: #cbd5e1;
   --gold: #ffb000;
   --violet: #7c3aed;
   --cyan: #06b6d4;
@@ -15,7 +15,8 @@
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  background: var(--bg);
+  background: linear-gradient(135deg, #0b1120 0%, #1e1b4b 48%, #0f172a 100%);
+  background-attachment: fixed;
   color: var(--text);
   overflow-x: hidden;
   line-height: 1.6;
